@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>فكّر 🧠</title>
+
+<style>
+*{
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+margin:0;
+padding:0;
+min-height:100%;
+background:#0f172a;
+}
+
+body{
+color:#fff;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
+}
+
+.app{
+width:100%;
+max-width:560px;
+min-height:100vh;
+margin:auto;
+padding:20px 16px 35px;
+}
+
+.hidden{
+display:none!important;
+}
+
+.logo{
+text-align:center;
+font-size:72px;
+margin-top:20px;
+}
+
+.center{
+text-align:center;
+}
+
+.subtitle{
+text-align:center;
+color:#cbd5e1;
+margin:8px 0 25px;
+}
+
+.card{
+background:#1e293b;
+border:1px solid #334155;
+border-radius:25px;
+padding:20px;
+margin-bottom:16px;
+box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:9px;
+margin:18px 0;
+}
+
+.stat{
+background:#111827;
+border-radius:17px;
+padding:12px 5px;
+text-align:center;
+color:#cbd5e1;
+font-size:13px;
+}
+
+.stat strong{
+display:block;
+color:#fff;
+font-size:23px;
+margin-top:5px;
+}
+
+button{
+width:100%;
+border:0;
+border-radius:17px;
+padding:15px;
+margin-top:10px;
+font-size:16px;
+font-weight:800;
+cursor:pointer;
+background:#f59e0b;
+color:#111827;
+}
+
+button:active{
+transform:scale(.97);
+}
+
+button:disabled{
+opacity:.7;
+}
+
+.primary{
+background:#f59e0b;
+color:#111827;
+}
+
+.secondary{
+background:#334155;
+color:#fff;
+}
+
+.option{
+background:#334155;
+color:#fff;
+text-align:right;
+}
+
+.option.correct{
+background:#16a34a!important;
+color:#fff;
+}
+
+.option.wrong{
+background:#dc2626!important;
+color:#fff;
+}
+
+input{
+width:100%;
+padding:15px;
+border-radius:16px;
+border:1px solid #475569;
+background:#0f172a;
+color:#fff;
+font-size:16px;
+margin-top:10px;
+outline:none;
+}
+
+.question{
+font-size:23px;
+font-weight:800;
+line-height:1.7;
+margin:20px 0;
+}
+
+.small{
+color:#94a3b8;
+font-size:14px;
+}
+
+.progress{
+height:10px;
+background:#0f172a;
+border-radius:20px;
+overflow:hidden;
+margin:15px 0;
+}
+
+.progressBar{
+height:100%;
+width:0%;
+background:#f59e0b;
+transition:.4s;
+}
+
+.badge{
+background:#111827;
+color:#cbd5e1;
+padding:7px 11px;
+border-radius:20px;
+font-size:13px;
+}
+
+.stageGrid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:9px;
+margin-top:15px;
+}
+
+.stage{
+aspect-ratio:1;
+margin:0;
+padding:5px;
+border-radius:15px;
+background:#334155;
+color:#fff;
+}
+
+.stage.open{
+background:#f59e0b;
+color:#111827;
+}
+
+.stage.current{
+outline:3px solid #fff;
+}
+
+.stage.locked{
+opacity:.35;
+}
+
+.levelBox{
+background:#111827;
+border-radius:18px;
+padding:15px;
+margin-top:15px;
+}
+
+.achievement{
+display:flex;
+align-items:center;
+gap:12px;
+background:#111827;
+padding:14px;
+border-radius:15px;
+margin-top:9px;
+}
+
+.achievementIcon{
+font-size:30px;
+}
+
+.hint{
+background:#172554;
+border:1px solid #1e40af;
+color:#bfdbfe;
+padding:12px;
+border-radius:15px;
+margin-top:12px;
+}
+
+.success{
+font-size:70px;
+text-align:center;
+}
+
+.bigNumber{
+font-size:36px;
+font-weight:900;
+text-align:center;
+}
+
+.result{
+text-align:center;
+}
+
+hr{
+border:0;
+border-top:1px solid #334155;
+margin:20px 0;
+}
+
+.footer{
+text-align:center;
+color:#64748b;
+font-size:12px;
+margin-top:25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- الرئيسية -->
+
+<section id="home">
+
+<div class="logo">🧠</div>
+
+<h1 class="center">فكّر</h1>
+
+<div class="subtitle">
+فكّر... قبل لا تجاوب!
+</div>
+
+<div class="card">
+
+<div class="top">
+<strong id="welcome">أهلاً بك</strong>
+
+<span>
+🏆 <b id="points">0</b>
+</span>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+المستوى
+<strong id="level">1</strong>
+</div>
+
+<div class="stat">
+XP
+<strong id="xp">0</strong>
+</div>
+
+<div class="stat">
+🪙
+<strong id="coins">20</strong>
+</div>
+
+</div>
+
+<button class="primary" onclick="startGame()">
+▶️ ابدأ اللعب
+</button>
+
+<button class="secondary" onclick="showStages()">
+🧩 المراحل
+</button>
+
+<button class="secondary" onclick="showProfile()">
+👤 ملفي الشخصي
+</button>
+
+<button class="secondary" onclick="showAchievements()">
+🏆 الإنجازات
+</button>
+
+<button class="secondary" onclick="showAdmin()">
+⚙️ الإدارة
+</button>
+
+</div>
+
+<div class="footer">
+فكّر 🧠
+</div>
+
+</section>
+
+
+<!-- اللعبة -->
+
+<section id="game" class="hidden">
+
+<button class="secondary" onclick="goHome()">
+← الرئيسية
+</button>
+
+<div class="card">
+
+<div class="top">
+
+<span id="stageTitle">
+المرحلة 1
+</span>
+
+<span>
+🔥 <b id="streak">0</b>
+</span>
+
+</div>
+
+<div class="progress">
+<div id="progressBar" class="progressBar"></div>
+</div>
+
+<div class="top">
+
+<span class="small" id="difficulty">
+الصعوبة: سهل
+</span>
+
+<span class="badge" id="questionNumber">
+1 / 20
+</span>
+
+</div>
+
+<div id="question" class="question">
+السؤال
+</div>
+
+<div id="options"></div>
+
+<button class="secondary" onclick="useHint()">
+💡 استخدم تلميح
+</button>
+
+<div id="hintText"></div>
+
+</div>
+
+</section>
+
+
+<!-- المراحل -->
+
+<section id="stages" class="hidden">
+
+<button class="secondary" onclick="goHome()">
+← الرئيسية
+</button>
+
+<div class="card">
+
+<h2>🧩 المراحل</h2>
+
+<p class="small">
+حل المرحلة الحالية لفتح المرحلة التالية.
+</p>
+
+<div id="stageGrid" class="stageGrid"></div>
+
+</div>
+
+</section>
+
+
+<!-- الملف الشخصي -->
+
+<section id="profile" class="hidden">
+
+<button class="secondary" onclick="goHome()">
+← الرئيسية
+</button>
+
+<div class="card">
+
+<h2>👤 ملفي الشخصي</h2>
+
+<input
+id="nameInput"
+maxlength="25"
+placeholder="اكتب اسمك">
+
+<button onclick="saveName()">
+💾 حفظ الاسم
+</button>
+
+<div class="levelBox">
+
+<p>
+👤 الاسم:
+<b id="profileName">لاعب</b>
+</p>
+
+<p>
+🏆 النقاط:
+<b id="profilePoints">0</b>
+</p>
+
+<p>
+⭐ XP:
+<b id="profileXP">0</b>
+</p>
+
+<p>
+📈 المستوى:
+<b id="profileLevel">1</b>
+</p>
+
+<p>
+🧩 المرحلة:
+<b id="profileStage">1</b>
+</p>
+
+<p>
+🪙 العملات:
+<b id="profileCoins">20</b>
+</p>
+
+<p>
+💡 التلميحات:
+<b id="profileHints">3</b>
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- الإنجازات -->
+
+<section id="achievements" class="hidden">
+
+<button class="secondary" onclick="goHome()">
+← الرئيسية
+</button>
+
+<div class="card">
+
+<h2>🏆 الإنجازات</h2>
+
+<div id="achievementList"></div>
+
+</div>
+
+</section>
+
+
+<!-- الإدارة -->
+
+<section id="admin" class="hidden">
+
+<button class="secondary" onclick="goHome()">
+← الرئيسية
+</button>
+
+<div class="card">
+
+<h2>⚙️ الإدارة</h2>
+
+<p class="small">
+إدارة بيانات اللاعب على هذا الجهاز.
+</p>
+
+<hr>
+
+<p>
+👤 الاسم:
+<b id="adminName"></b>
+</p>
+
+<p>
+🧩 المرحلة:
+<b id="adminStage"></b>
+</p>
+
+<p>
+🏆 النقاط:
+<b id="adminPoints"></b>
+</p>
+
+<p>
+⭐ XP:
+<b id="adminXP"></b>
+</p>
+
+<p>
+🪙 العملات:
+<b id="adminCoins"></b>
+</p>
+
+<p>
+💡 التلميحات:
+<b id="adminHints"></b>
+</p>
+
+<hr>
+
+<button class="secondary" onclick="addCoins()">
+🪙 +10 عملات
+</button>
+
+<button class="secondary" onclick="addHint()">
+💡 +1 تلميح
+</button>
+
+<button class="secondary" onclick="resetPlayer()">
+🔄 إعادة التقدم
+</button>
+
+</div>
+
+</section>
+
+
+<!-- الفوز -->
+
+<section id="finish" class="hidden">
+
+<div class="card result">
+
+<div class="success">
+🎉
+</div>
+
+<h1>
+مبروك!
+</h1>
+
+<p>
+لقد أكملت جميع المراحل.
+</p>
+
+<div class="bigNumber" id="finalPoints">
+0
+</div>
+
+<p class="small">
+نقطة
+</p>
+
+<button class="primary" onclick="goHome()">
+🏠 العودة للرئيسية
+</button>
+
+</div>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* ============================
+   الأسئلة
+============================ */
+
+const puzzles = [
+
+{
+question:"ما العدد التالي؟ 2، 4، 8، 16، ؟",
+options:["18","24","32","36"],
+answer:2,
+difficulty:"سهل",
+hint:"كل عدد يساوي العدد السابق × 2."
+},
+
+{
+question:"ما العدد التالي؟ 5، 10، 15، 20، ؟",
+options:["21","25","30","35"],
+answer:1,
+difficulty:"سهل",
+hint:"أضف 5 في كل مرة."
+},
+
+{
+question:"أي كلمة مختلفة عن البقية؟",
+options:["تفاح","موز","برتقال","سيارة"],
+answer:3,
+difficulty:"سهل",
+hint:"ثلاث كلمات منها فواكه."
+},
+
+{
+question:"5 + 5 × 2 = ؟",
+options:["20","15","10","25"],
+answer:1,
+difficulty:"متوسط",
+hint:"الضرب قبل الجمع."
+},
+
+{
+question:"ما الحرف التالي؟ أ، ب، ت، ث، ؟",
+options:["ج","ح","خ","د"],
+answer:0,
+difficulty:"متوسط",
+hint:"اتبع ترتيب الحروف العربية."
+},
+
+{
+question:"إذا كان اليوم الاثنين، فما اليوم بعد 3 أيام؟",
+options:["الثلاثاء","الأربعاء","الخميس","الجمعة"],
+answer:2,
+difficulty:"متوسط",
+hint:"عد ثلاثة أيام بعد الاثنين."
+},
+
+{
+question:"ما العدد المفقود؟ 3، 6، 12، 24، ؟",
+options:["36","40","48","50"],
+answer:2,
+difficulty:"متوسط",
+hint:"كل مرة نضرب في 2."
+},
+
+{
+question:"أي رقم لا ينتمي للمجموعة؟ 2، 4، 6، 9، 10",
+options:["2","6","9","10"],
+answer:2,
+difficulty:"متوسط",
+hint:"فكر بالأعداد الزوجية."
+},
+
+{
+question:"لديك 10 أقلام وأعطيت صديقك 3، كم بقي؟",
+options:["6","7","8","13"],
+answer:1,
+difficulty:"سهل",
+hint:"10 ناقص 3."
+},
+
+{
+question:"ما العدد التالي؟ 1، 1، 2، 3، 5، ؟",
+options:["6","7","8","10"],
+answer:2,
+difficulty:"صعب",
+hint:"كل رقم يساوي مجموع الرقمين السابقين."
+},
+
+{
+question:"إذا كان 4 × 4 = 16، فكم 4 × 5؟",
+options:["18","20","22","24"],
+answer:1,
+difficulty:"سهل",
+hint:"أربع مجموعات من خمسة."
+},
+
+{
+question:"أي شكل له 3 أضلاع؟",
+options:["مربع","مثلث","دائرة","مستطيل"],
+answer:1,
+difficulty:"سهل",
+hint:"ابحث عن الشكل ذي ثلاثة أضلاع."
+},
+
+{
+question:"ما نصف العدد 100؟",
+options:["25","40","50","75"],
+answer:2,
+difficulty:"سهل",
+hint:"اقسم 100 على 2."
+},
+
+{
+question:"ما العدد التالي؟ 100، 90، 80، 70، ؟",
+options:["65","60","55","50"],
+answer:1,
+difficulty:"متوسط",
+hint:"اطرح 10."
+},
+
+{
+question:"إذا كان لديك 2 صندوق، في كل صندوق 5 كرات، كم كرة؟",
+options:["7","10","12","15"],
+answer:1,
+difficulty:"سهل",
+hint:"2 × 5."
+},
+
+{
+question:"ما العدد الذي إذا أضفت إليه 10 أصبح 30؟",
+options:["10","15","20","25"],
+answer:2,
+difficulty:"سهل",
+hint:"30 - 10."
+},
+
+{
+question:"أي كلمة ليست لونًا؟",
+options:["أحمر","أزرق","كتاب","أخضر"],
+answer:2,
+difficulty:"سهل",
+hint:"ثلاثة منها ألوان."
+},
+
+{
+question:"ما العدد التالي؟ 2، 6، 18، 54، ؟",
+options:["108","126","162","216"],
+answer:2,
+difficulty:"صعب",
+hint:"اضرب كل مرة في 3."
+},
+
+{
+question:"إذا كانت الساعة 3:00، بعد ساعتين تصبح؟",
+options:["4:00","5:00","6:00","7:00"],
+answer:1,
+difficulty:"سهل",
+hint:"أضف ساعتين."
+},
+
+{
+question:"ما العدد الأصغر؟",
+options:["19","7","12","25"],
+answer:1,
+difficulty:"سهل",
+hint:"قارن الأعداد."
+}
+
+];
+
+
+/* ============================
+   اللاعب
+============================ */
+
+const defaultPlayer = {
+name:"لاعب",
+points:0,
+xp:0,
+coins:20,
+stage:1,
+streak:0,
+hints:3,
+completed:[],
+achievements:[]
+};
+
+let player = loadPlayer();
+
+
+/* ============================
+   تحميل اللاعب
+============================ */
+
+function loadPlayer(){
+
+try{
+
+const saved =
+localStorage.getItem("fakkirPlayer");
+
+if(!saved){
+return {...defaultPlayer};
+}
+
+const data = JSON.parse(saved);
+
+return {
+...defaultPlayer,
+...data,
+completed:Array.isArray(data.completed)
+? data.completed
+: [],
+achievements:Array.isArray(data.achievements)
+? data.achievements
+: []
+};
+
+}catch(error){
+
+return {...defaultPlayer};
+
+}
+
+}
+
+
+/* ============================
+   الحفظ
+============================ */
+
+function save(){
+
+try{
+
+localStorage.setItem(
+"fakkirPlayer",
+JSON.stringify(player)
+);
+
+}catch(error){
+
+console.log("تعذر حفظ البيانات");
+
+}
+
+updateUI();
+
+}
+
+
+/* ============================
+   المستوى
+============================ */
+
+function getLevel(){
+
+return Math.floor(player.xp / 100) + 1;
+
+}
+
+
+/* ============================
+   تحديث الواجهة
+============================ */
+
+function updateUI(){
+
+document.getElementById("welcome").textContent =
+"أهلاً " + player.name;
+
+document.getElementById("points").textContent =
+player.points;
+
+document.getElementById("xp").textContent =
+player.xp;
+
+document.getElementById("coins").textContent =
+player.coins;
+
+document.getElementById("level").textContent =
+getLevel();
+
+}
+
+
+/* ============================
+   إخفاء الصفحات
+============================ */
+
+function hidePages(){
+
+document
+.querySelectorAll("section")
+.forEach(function(section){
+
+section.classList.add("hidden");
+
+});
+
+}
+
+
+/* ============================
+   الرئيسية
+============================ */
+
+function goHome(){
+
+hidePages();
+
+document
+.getElementById("home")
+.classList.remove("hidden");
+
+updateUI();
+
+}
+
+
+/* ============================
+   بدء اللعبة
+============================ */
+
+function startGame(){
+
+if(player.stage > puzzles.length){
+
+showFinish();
+
+return;
+
+}
+
+hidePages();
+
+document
+.getElementById("game")
+.classList.remove("hidden");
+
+loadPuzzle();
+
+}
+
+
+/* ============================
+   تحميل السؤال
+============================ */
+
+function loadPuzzle(){
+
+const index =
+player.stage - 1;
+
+if(index >= puzzles.length){
+
+showFinish();
+
+return;
+
+}
+
+const puzzle =
+puzzles[index];
+
+document.getElementById("stageTitle")
+.textContent =
+"المرحلة " + player.stage;
+
+document.getElementById("difficulty")
+.textContent =
+"الصعوبة: " + puzzle.difficulty;
+
+document.getElementById("questionNumber")
+.textContent =
+player.stage + " / " + puzzles.length;
+
+document.getElementById("question")
+.textContent =
+puzzle.question;
+
+document.getElementById("hintText")
+.innerHTML = "";
+
+document.getElementById("streak")
+.textContent =
+player.streak;
+
+const progress =
+((player.stage - 1) / puzzles.length) * 100;
+
+document.getElementById("progressBar")
+.style.width =
+progress + "%";
+
+const options =
+document.getElementById("options");
+
+options.innerHTML = "";
+
+puzzle.options.forEach(function(option,index){
+
+const button =
+document.createElement("button");
+
+button.className =
+"option";
+
+button.textContent =
+option;
+
+button.onclick =
+function(){
+
+checkAnswer(
+index,
+puzzle.answer,
+button
+);
+
+};
+
+options.appendChild(button);
+
+});
+
+}
+
+
+/* ============================
+   التحقق من الإجابة
+============================ */
+
+function checkAnswer(
+selected,
+correct,
+clickedButton
+){
+
+const buttons =
+document.querySelectorAll(
+"#options button"
+);
+
+buttons.forEach(function(button){
+
+button.disabled = true;
+
+});
+
+if(selected === correct){
+
+clickedButton.classList.add("correct");
+
+player.points += 10;
+
+player.xp += 20;
+
+player.coins += 2;
+
+player.streak += 1;
+
+const completedStage =
+player.stage;
+
+if(!player.completed.includes(
+completedStage
+)){
+
+player.completed.push(
+completedStage
+);
+
+}
+
+if(
+!player.achievements.includes("first")
+){
+
+player.achievements.push("first");
+
+}
+
+if(
+player.streak >= 5 &&
+!player.achievements.includes("streak5")
+){
+
+player.achievements.push("streak5");
+
+player.coins += 10;
+
+save();
+
+setTimeout(function(){
+
+alert(
+"🔥 إنجاز جديد!\n\n" +
+"5 إجابات صحيحة متتالية\n" +
+"+10 عملات"
+);
+
+nextStage();
+
+},300);
+
+return;
+
+}
+
+save();
+
+setTimeout(function(){
+
+alert(
+"🎉 إجابة صحيحة!\n\n" +
+"+10 نقاط\n" +
+"+20 XP\n" +
+"+2 عملات"
+);
+
+nextStage();
+
+},300);
+
+}else{
+
+clickedButton.classList.add("wrong");
+
+buttons[correct]
+.classList.add("correct");
+
+player.streak = 0;
+
+save();
+
+setTimeout(function(){
+
+alert(
+"❌ إجابة غير صحيحة.\n\n" +
+"الإجابة الصحيحة:\n" +
+puzzles[player.stage - 1]
+.options[correct]
+);
+
+buttons.forEach(function(button){
+
+button.disabled = false;
+
+});
+
+},300);
+
+}
+
+}
+
+
+/* ============================
+   المرحلة التالية
+============================ */
+
+function nextStage(){
+
+player.stage++;
+
+if(
+player.stage === 10 &&
+!player.achievements.includes("ten")
+){
+
+player.achievements.push("ten");
+
+player.coins += 10;
+
+save();
+
+alert(
+"🏆 إنجاز جديد!\n\n" +
+"وصلت إلى المرحلة 10\n" +
+"+10 عملات"
+);
+
+}
+
+save();
+
+if(player.stage > puzzles.length){
+
+if(
+!player.achievements.includes("master")
+){
+
+player.achievements.push("master");
+
+save();
+
+}
+
+showFinish();
+
+}else{
+
+loadPuzzle();
+
+}
+
+}
+
+
+/* ============================
+   التلميح
+============================ */
+
+function useHint(){
+
+if(player.hints <= 0){
+
+alert(
+"💡 لا يوجد لديك تلميحات."
+);
+
+return;
+
+}
+
+const index =
+player.stage - 1;
+
+if(!puzzles[index]){
+return;
+}
+
+player.hints--;
+
+document.getElementById("hintText")
+.innerHTML =
+'<div class="hint">💡 ' +
+puzzles[index].hint +
+'</div>';
+
+save();
+
+}
+
+
+/* ============================
+   المراحل
+============================ */
+
+function showStages(){
+
+hidePages();
+
+document
+.getElementById("stages")
+.classList.remove("hidden");
+
+const grid =
+document.getElementById("stageGrid");
+
+grid.innerHTML = "";
+
+for(
+let i = 1;
+i <= puzzles.length;
+i++
+){
+
+const button =
+document.createElement("button");
+
+button.className =
+"stage";
+
+if(i <= player.stage){
+
+button.classList.add("open");
+
+}
+
+if(i === player.stage){
+
+button.classList.add("current");
+
+}
+
+if(i > player.stage){
+
+button.classList.add("locked");
+
+button.textContent =
+"🔒";
+
+button.disabled =
+true;
+
+}else{
+
+button.textContent =
+i;
+
+button.onclick =
+function(){
+
+player.stage = i;
+
+save();
+
+startGame();
+
+};
+
+}
+
+grid.appendChild(button);
+
+}
+
+}
+
+
+/* ============================
+   الملف الشخصي
+============================ */
+
+function showProfile(){
+
+hidePages();
+
+document
+.getElementById("profile")
+.classList.remove("hidden");
+
+document.getElementById("nameInput")
+.value =
+player.name;
+
+document.getElementById("profileName")
+.textContent =
+player.name;
+
+document.getElementById("profilePoints")
+.textContent =
+player.points;
+
+document.getElementById("profileXP")
+.textContent =
+player.xp;
+
+document.getElementById("profileLevel")
+.textContent =
+getLevel();
+
+document.getElementById("profileStage")
+.textContent =
+Math.min(
+player.stage,
+puzzles.length
+);
+
+document.getElementById("profileCoins")
+.textContent =
+player.coins;
+
+document.getElementById("profileHints")
+.textContent =
+player.hints;
+
+}
+
+
+/* ============================
+   حفظ الاسم
+============================ */
+
+function saveName(){
+
+const name =
+document
+.getElementById("nameInput")
+.value
+.trim();
+
+if(name === ""){
+
+alert(
+"اكتب اسم اللاعب أولاً."
+);
+
+return;
+
+}
+
+player.name =
+name;
+
+save();
+
+alert(
+"✅ تم حفظ الاسم"
+);
+
+showProfile();
+
+}
+
+
+/* ============================
+   الإنجازات
+============================ */
+
+function showAchievements(){
+
+hidePages();
+
+document
+.getElementById("achievements")
+.classList.remove("hidden");
+
+const list =
+document.getElementById(
+"achievementList"
+);
+
+list.innerHTML = "";
+
+const achievements = [
+
+{
+id:"first",
+icon:"🎯",
+name:"البداية",
+description:"حل أول مرحلة."
+},
+
+{
+id:"streak5",
+icon:"🔥",
+name:"نار",
+description:"حل 5 أسئلة صحيحة متتالية."
+},
+
+{
+id:"ten",
+icon:"🏆",
+name:"المتقدم",
+description:"الوصول إلى المرحلة 10."
+},
+
+{
+id:"master",
+icon:"👑",
+name:"الخبير",
+description:"إكمال جميع المراحل."
+}
+
+];
+
+achievements.forEach(function(a){
+
+let unlocked =
+player.achievements
+.includes(a.id);
+
+const div =
+document.createElement("div");
+
+div.className =
+"achievement";
+
+div.innerHTML =
+
+`
+<div class="achievementIcon">
+${unlocked ? a.icon : "🔒"}
+</div>
+
+<div>
+<strong>${a.name}</strong>
+
+<div class="small">
+${a.description}
+</div>
+
+<div class="small">
+${unlocked
+? "✅ تم فتح الإنجاز"
+: "🔒 لم يتم فتحه بعد"}
+</div>
+
+</div>
+`;
+
+list.appendChild(div);
+
+});
+
+}
+
+
+/* ============================
+   الإدارة
+============================ */
+
+function showAdmin(){
+
+hidePages();
+
+document
+.getElementById("admin")
+.classList.remove("hidden");
+
+document.getElementById("adminName")
+.textContent =
+player.name;
+
+document.getElementById("adminStage")
+.textContent =
+player.stage;
+
+document.getElementById("adminPoints")
+.textContent =
+player.points;
+
+document.getElementById("adminXP")
+.textContent =
+player.xp;
+
+document.getElementById("adminCoins")
+.textContent =
+player.coins;
+
+document.getElementById("adminHints")
+.textContent =
+player.hints;
+
+}
+
+
+/* ============================
+   إضافة عملات
+============================ */
+
+function addCoins(){
+
+player.coins += 10;
+
+save();
+
+showAdmin();
+
+}
+
+
+/* ============================
+   إضافة تلميح
+============================ */
+
+function addHint(){
+
+player.hints += 1;
+
+save();
+
+showAdmin();
+
+}
+
+
+/* ============================
+   إعادة التقدم
+============================ */
+
+function resetPlayer(){
+
+const ok =
+confirm(
+"⚠️ هل أنت متأكد؟\n\n" +
+"سيتم حذف تقدم اللاعب."
+);
+
+if(!ok){
+return;
+}
+
+const oldName =
+player.name;
+
+player = {
+...defaultPlayer,
+name:oldName
+};
+
+save();
+
+alert(
+"✅ تمت إعادة التقدم."
+);
+
+showAdmin();
+
+}
+
+
+/* ============================
+   شاشة النهاية
+============================ */
+
+function showFinish(){
+
+hidePages();
+
+document
+.getElementById("finish")
+.classList.remove("hidden");
+
+document.getElementById("finalPoints")
+.textContent =
+player.points;
+
+if(
+!player.achievements.includes("master")
+){
+
+player.achievements.push("master");
+
+save();
+
+}
+
+}
+
+
+/* ============================
+   تشغيل التطبيق
+============================ */
+
+updateUI();
+
+</script>
+
+</body>
+</html>
